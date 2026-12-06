@@ -7,9 +7,11 @@ title: Technical Blogs
 <summary>生成式人工智能基础</summary>
 
 1. [[LLM/LeeHY-Generative-AI/1-生成式人工智能基本原理/生成式人工智能(Generative AI)基本原理]]
-2. 附1.1-[[LLM/LeeHY-Generative-AI/1.1-附-PyTorch Tutorial/PyTorch Tutorial]]
-3. [[LLM/LeeHY-Generative-AI/2-Context Engineering 上下文工程/Context Engineering]]
+附1.1-[[LLM/LeeHY-Generative-AI/1.1-附-PyTorch Tutorial/PyTorch Tutorial]]
+2. [[LLM/LeeHY-Generative-AI/2-Context Engineering 上下文工程/Context Engineering]]
+附2.1-[[LLM/LeeHY-Generative-AI/2.1-附-AI Agent/AI Agent]]
 </details>
+
 
 <details class="home-dropdown">
 <summary>大模型推理</summary>
