@@ -137,11 +137,16 @@ title: Technical Blogs
 </details>
 
 <details class="home-dropdown">
-<summary> K8s相关的Docker技术</summary>
+<summary> k8s相关的Docker技术</summary>
 
 1. [[Kubernetes/Docker相关技术/Docker网络管理]]
 </details>
 
+<details class="home-dropdown">
+<summary>k8s相关的网络基础</summary>
+
+1. [[Kubernetes/数据链路层与IP层解析/数据链路层与IP层解析]]
+</details>
 
 ---
 
