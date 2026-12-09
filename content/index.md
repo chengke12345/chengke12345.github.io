@@ -128,6 +128,8 @@ title: Technical Blogs
 3. [[Kubernetes/K8S-WangYang/3-Pod 概念]]
 4. [[Kubernetes/K8S-WangYang/4-RockyLinux环境配置]]
 5. [[Kubernetes/K8S-WangYang/5-kubernetes网络]]
+6. [[Kubernetes/K8S-WangYang/6-Calico]]
+7. [[Kubernetes/K8S-WangYang/7-VXLAN · IPIP · BGP]]
 </details>
 
 <details class="home-dropdown">
