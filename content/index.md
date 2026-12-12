@@ -10,6 +10,7 @@ title: Technical Blogs
 附1.1-[[LLM/LeeHY-Generative-AI/1.1-附-PyTorch Tutorial/PyTorch Tutorial]]
 2. [[LLM/LeeHY-Generative-AI/2-Context Engineering 上下文工程/Context Engineering]]
 附2.1-[[LLM/LeeHY-Generative-AI/2.1-附-AI Agent/AI Agent]]
+3. [[LLM/LeeHY-Generative-AI/3-解剖大型语言模型/解剖大型语言模型(self-attention · FFN · Neuron)]]
 </details>
 
 
