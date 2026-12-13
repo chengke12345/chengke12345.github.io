@@ -10,8 +10,8 @@ Qwen3-32B 官方主发布版本是 BF16，模型以 BF16 数据格式训练。�
 
 # 2. GPU 架构 sm_75约束
 
-sm_75 没有 FP16 的硬件，也没有 FP8 的硬件 。Turing 的 Tensor Core 支持 FP16 / INT8 / INT4 三种数据格式 dtype。GPU arch  无法运行官方主发布版本 Qwen3-32B(BF16), 也无法运行 Qwen3-32B-FP8. 而只能运行社区量化版 AWQ 和 GPTQ。
-除此之外，sm_75 还要收到 attention backend 的约束，attention backend 算子实现必须要提供sm_75的 kernel 编译版本。官方的attention backend, FA2, 就不支持，它要求 sm ≥ 80。
+sm_75 没有 BP16 的硬件，也没有 FP8 的硬件 。Turing 的 Tensor Core 支持 FP16 / INT8 / INT4 三种数据格式 dtype。GPU arch  无法运行官方主发布版本 Qwen3-32B(BF16), 也无法运行 Qwen3-32B-FP8. 而只能在启动的时候，将 BF16 权重转换为 FP16 后加载运行。或者采用社区量化版 AWQ 和 GPTQ。
+除此之外，sm_75 还要受到 attention backend 的约束，attention backend 算子实现必须要提供sm_75的 kernel 编译版本。官方的attention backend, FA2, 就不支持，它要求 sm ≥ 80。
 
 Turing sm_75 的约束如下：
 
@@ -35,24 +35,12 @@ vLLM 官方支持的算力版本 Compute Compatibility, CC 7.5 以上的 Hardwar
 
 但是，这里支持是框架本身支持，是最低准入门槛,  vLLM不保证对 sm_75 做到运行时支持。vLLM是否能够全面支持 sm_75, 还要取决 vLLM 中使用的算子是否支持 sm_75. 只有框架中用到的算子都支持 sm_75, vLLM 才能在运行时，真正支持 sm_75。
 
-关于算子与 sm_xx 之间的适配性关系，详见 [03-算子架构与原理](HeteroServe/docs/analysis%20&%20research/03-算子架构与原理.md)
-
 # 4. backend attention 约束
 
 vLLM 中核心的部分是 attention算子，它是具有正式后端的抽象算子。attention 算子调用时，会调度到 attention backend 上执行。只有选择的 backend 的 kernel 提供了 sm_75 编译版本，attention 才算支持 sm_75.
 
-关于 vLLM 中attention抽象算子和正式后端的讨论，详见[06-vLLM attention backend](HeteroServe/docs/analysis%20&%20research/06-vLLM%20attention%20backend.md) 
-
-attention backend 是可插拔的，并且支持第三方插件，对 attention backend 的选择是 sm_75 上运行大模型的一个核心技术决策。对后端算子的选择，详见[09-vLLM 后端算子选择 attention backend](HeteroServe/docs/analysis%20&%20research/09-vLLM%20后端算子选择%20attention%20backend.md)
-
+attention backend 是可插拔的，并且支持第三方插件，对 attention backend 的选择是 sm_75 上运行大模型的一个核心技术决策。
 ## 4. Turing 架构与模型适配性综合考虑
 
 模型要能在硬件架构上正常运行，需要 模型 / 部署框架 / 硬件架构，三者同时适配。部署框架要能够支持模型的种类，硬件架构要能支持模型的数据格式，部署框架的算子要能支持硬件架构的算力版本。所以，三者相互支持适配的情况下，模型才能正常运行。
 
-关于，模型 / 部署框架 / 硬件架构，三者适配关系的讨论， 详见 [04-模型、框架与GPU架构适配性](HeteroServe/docs/analysis%20&%20research/04-模型、框架与GPU架构适配性.md)
-
-### 附：查阅
-
-| ✅   |     |
-| --- | --- |
-|     |     |
