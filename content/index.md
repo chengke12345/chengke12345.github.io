@@ -11,6 +11,7 @@ title: Technical Blogs
 2. [[LLM/LeeHY-Generative-AI/2-Context Engineering 上下文工程/Context Engineering]]
 附2.1-[[LLM/LeeHY-Generative-AI/2.1-附-AI Agent/AI Agent]]
 3. [[LLM/LeeHY-Generative-AI/3-解剖大型语言模型/解剖大型语言模型(self-attention · FFN · Neuron)]]
+附3.1-[[LLM/LeeHY-Generative-AI/3.1-附-AI脑科学-语言模型内部工作原理/AI脑科学-语言模型内部工作原理]]
 </details>
 
 
@@ -131,6 +132,7 @@ title: Technical Blogs
 5. [[Kubernetes/K8S-WangYang/5-kubernetes网络]]
 6. [[Kubernetes/K8S-WangYang/6-Calico]]
 7. [[Kubernetes/K8S-WangYang/7-VXLAN · IPIP · BGP]]
+8. [[Kubernetes/K8S-WangYang/8-安装 Kubernetes(配置步骤)]]
 </details>
 
 <details class="home-dropdown">

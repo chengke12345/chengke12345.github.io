@@ -105,4 +105,4 @@ Pause 在回收进程的时候，也要遵循回收的权限规则，不能垮�
 # 5. Docker 实现 Pod
 
 虚拟机环境配置参考 [4-RockyLinux环境配置](Kubernetes/K8S-WangYang/4-RockyLinux环境配置)
-在 [Docker 网络管理](Kubernetes/Docker%20网络管理/Docker%20网络管理) 中，我们在 Docker 网络管理的机制下，完全基于 Docker 提供了 Pod。所以，Pod 并不是 kubernetes 所独有的东西。 Pod 是一种概念，一种逻辑，只要符合这样的逻辑思想，都叫做 Pod。
+在 [Docker 网络管理](Kubernetes/Docker相关技术/Docker网络管理) 中，我们在 Docker 网络管理的机制下，完全基于 Docker 提供了 Pod。所以，Pod 并不是 kubernetes 所独有的东西。 Pod 是一种概念，一种逻辑，只要符合这样的逻辑思想，都叫做 Pod。

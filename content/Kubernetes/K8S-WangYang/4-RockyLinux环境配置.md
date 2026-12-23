@@ -14,6 +14,8 @@ Torvards Linux 写出了 Linux 操作系统内核，随后红帽公司成立，�
 这时候，Rocky Linux 就出现了。它同样是从 RedHat 发布的源码进行修改，方式等同于之前的 CentOS. 而且，Rocky Linux 是由之前 CentOS 社区的创始人，去开创的一个新的社区，并且明确声明了要采取一些手段避免重蹈 CentOS 的覆辙。目前，几乎所有的云计算公司，都在跟投 Rocky Linux，也在各个云环境中支持 Rocky Linux。
 # 2. 网络配置
 
+<font color="deeppink">以下配置，每个节点都要做。</font>
+
 启动虚拟机后，假设我们使用 RockyLinux。RockyLinux 9 以后的版本，全部采用 NetworkManager 代替老的 Network 去实现网络的管理。所以，登陆系统后设置网络，需要修改的配置文件是
 
 ```bash
@@ -36,6 +38,8 @@ cat /etc/NetworkManager/system-connections/ens160.nmconnection
 
 # 3. 初始化环境
 
+<font color="deeppink">以下操作，每个节点都要做。</font>
+
 ## I. RcokyLinux 软件源更换
 
 首先，我们替换默认 RockyLinux 的 yum 源。默认的官方 yum 源比较慢，所以我们把它替换成阿里云的镜像源。
@@ -49,6 +53,10 @@ dnf makecache
 ```
 
 通过 dnf makecache 可以建立元数据缓存。
+
+上面这段命令。sed -e 表示 expression, 只显示修改之后的结果文本，不修改原文件。做两次 -e 表示要做两处替换，第一处是把 `mirrorlist=`  开头的给注释掉。第二处把本来 `#baseurl=xxx`开头的注释去掉，启用并改成 aliyun 的镜像地址。`-i.bak` 表示修改原文件，并在修改原文件之前，将原文件内容保存到文件`原文件名.bak`。以上操作目标文件是 `/etc/yum.repos/[Rr]ocky*.repo`
+
+然后使用 `dnf makecache` 建立配置的软件仓库中的软件源的元数据。
 
 ## II. 防火墙设置
 
@@ -70,6 +78,7 @@ firewalld 是一个防火墙的管理程序。我们把它关闭，使用更通�
 - iptables -L 可以查看默认规则，要把它清空掉。清空命令就是 iptables -F。
 - 然后 service iptables save 将「空规则」保存到持久化文件。
 - 最后加一个开机自启，systemctl enable iptables. 
+这样，防火墙的设置就搞定了。
 ## III. selinux 设置
 
 ```bash
@@ -94,7 +103,10 @@ timedatectl set-timezone Asia/Shanghai
 
 后续的 kubernetes 集群都会在这样的快照机器上，往后安装。也就是如果安装一个3个节点的机群，就需要初始化三台这样一模一样的机器。
 
+<font color="deeppink">以上 I , II, III, IV 操作，每个节点都要做。</font>
 # 4. 安装 Docker
+
+<font color="deeppink">以下操作，每个节点都要做。</font>
 
 ```bash
 yum install -y epel-release
@@ -111,11 +123,13 @@ sysctl -p
 ```
 
 - 首先安装 epel 源，它是为了给 bridge-utils 提供源支持。然后再安装 bridge-utils. 
-- 然后需要加载一个模块 br_netfilter。它的含义是所有经过网桥的流量，必须要被防火墙处理。并且把这个模块添加到开机自启中。
-- 然后，再在内核配置文件中添加三个选项。第一个是在 ipv4 下所有网桥的流量都必须被防火墙给回调，第二个是 ipv6 的回调，第三个是开启路由转发。 
+- 然后需要加载一个模块 br_netfilter。它的含义是所有经过网桥的流量，必须要被防火墙处理。并且把这个模块添加到开机自启中。(`echo 'br_netfilter' >> /etc/modules-load.d/bridge.conf)
+- 然后，再在「内核配置文件」中添加三个选项。第一个是在 ipv4 下所有网桥的流量都必须被防火墙给回调，第二个是 ipv6 的回调，第三个是开启路由转发。(后面的 3 条 echo 命令)
 - 最后用 sysctl -p 刷新生效。
 
 添加中科大 ustc 的 docker-ce 源
+
+<font color="deeppink">每个节点都要各自配置，每个节点都要做如下操作。</font>
 
 ```bash
 sudo dnf config-manager --add-repo https://mirrors.ustc.edu.cn/docker-ce/linux/centos/docker-ce.repo
@@ -138,8 +152,8 @@ cat > /etc/docker/daemon.json << EOF
 		"max-size": "100m",
 		"max-file": "100"
 	},
-	"insecure-registries": ["harbor.xinxainghf.com"]
-	"registry-mirrors": ["https://kfp63jaj.mirror.aliyuncs.com"]
+	"insecure-registries": ["harbor.xinxainghf.com"],
+	"registry-mirrors": ["https://docker.m.daocloud.io", "https://kfp63jaj.mirror.aliyuncs.com"]
 }
 EOF
 mkdir -p /etc/systemd/system/docker.service.d
@@ -148,21 +162,20 @@ systemctl daemon-reload && systemctl restart docker && systemctl enable docker
 
 ```
 
-首先添加中科大的 ustc 的 docker-ce 源，这句话就是把我们指定的网址处的 docker-ce.repo 下载下来，dnf --add-repo 会把这个文件保存到 /etc/yum.repos.d/ 目录下，供 DNF 读取。真正的下载源，仍然在 docker-ce.repo 里面的 baseurl 处指定。
+首先添加中科大的 ustc 的 docker-ce 源，这句话就是把我们指定的网址处的 docker-ce.repo 下载下来，dnf --add-repo 会把这个文件保存到 /etc/yum.repos.d/ 目录下，供 DNF 读取。这只是下载源的配置文件，而真正的软件源，仍然在 docker-ce.repo 里面的 baseurl 处指定。
 
 添加完源之后，进入 /etc/yum.repos.repo 目录下， `cat docker-ce.repo` 可以看到当前的下载地址。这时候可以使用 sed 把 docker-ce 的源替换为中科大的源。
 `sed -e "s|download.docker.com|mirrors.ustc.edu.cn/docker-ce|g" docker-ce.repo` 
 这行代码，把文件 docker-ce.repo 文件中的 download.docker.com 替换为 mirrors.ustc.edu.cn。并且把替换后的结果打印到终端。因为参数没有加 i 所以源文件不会被修改。其中的参数 -e 表示 expression, 要执行的替换表达式，`s|旧内容|新内容|g`。所以上述代码只是查看了修改后的结果，然后我们把它输出内容重定向到 docker-ce-ustc.repo 就保存下来了。
 
-
 替换完成后，将这个 docker-ce 源保存到 docker-ce-ustc.repo, 然后把原来官方的源保存成备用源 docker-ce.repo.back。防止有一天中科大源不能用了，还可以回过头来选择官方的。
 
 然后，`yum -y install docker-ce`, 安装 docker-ce。
 
-然后我们看一下需要准备的配置文件，配置文件在 /etc/docker/daemon.json中。第一行指定 IPC 模式是允许共享。第二行指定当前 docker 的根目录，默认是在 /var/lib/docker/。第三章指定一些额外的启动参数，比如这里指定 cgroup驱动为 systemd。第四行指定当前的日志驱动为 json-file。第五行指定日志文件最大大小和最大数量。第六行指定当前信任的仓库地址，以及当前镜像官方的仓库地址。
+然后我们看一下需要准备的配置文件，配置文件在 /etc/docker/daemon.json中。第一行指定 IPC 模式是允许共享。第二行指定当前 docker 的根目录在 `/data/docker`，默认在`/var/lib/docker/`。第三个指定一些额外的启动参数，比如这里指定 cgroup 驱动为 systemd，这是官方推荐的。第四行指定当前的日志驱动为 json-file。第五行指定日志文件最大大小和最大数量。第六行指定当前信任的仓库地址，以及当前镜像官方的仓库地址。
 
 配置文件准备好之后，创建 docker service 的管理目录 docker.service.d。然后重启 docker 并且开机自启即可。
 
 # 5. Docker 实现 Pod
 
-Docker 实现 Pod, 要首先了解 Docker 的网络管理，然后了解 docker 实现 Pod 的容器形态。详细参考 [Docker网络管理](Kubernetes/Docker 网络管理)
+Docker 实现 Pod, 要首先了解 Docker 的网络管理，然后了解 docker 实现 Pod 的容器形态。详细参考 [Docker网络管理](Kubernetes/Docker相关技术/Docker网络管理)

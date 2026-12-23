@@ -131,6 +131,8 @@ BGP 配置的打开方式。在 calico 的配置文件中，设置：
 
 进一步确认，我们使用 `caliclctl get ippool -o -wide --allow-version-mismtach` 命令和 `caliclctl get node -o -wide --allow-version-mismtach` , `calico node status` 查看当前的 BGP 同步的信息。
 
+# 4. 对比三种网络模式
+
 这就是 calico 的三种网络工作模式,「VXLAN」,「 IPIP」,「 BGP」。 
 
 > [!attention] 总结 VXLAN, IPIP, BGP 三种网络工作模式
@@ -139,3 +141,9 @@ BGP 配置的打开方式。在 calico 的配置文件中，设置：
 >- BGP 模式不需要封包，性能更加理想，但是跨多个局域网，要经过路由器的话，需要对节点和路由器进行一些较为复杂的网络配置，打通整个 BGP 网络才可以。
 >
 >VXLAN 和 IPIP 模式需要封包与解包，性能相对较弱。BGP 的性能很强，但是配置更加复杂。
+
+本质上讲， VXLAN 和 IPIP 对 Pod 提供的网络能力基本是一致的，之所以保留两种模式，主要是为了适应不同的网络环境，而不是为了提供不同的功能。IPIP 的优势是封装简单，报文开销小。VXLAN 主要的优势是网络兼容性，部署灵活性，多路径传输能力。VXLAN 是 L2 over L3, IPIP 是 L3 over L3。它们是实现相同的网络目标，但是采用了不同的工程取舍。
+
+BGP 模式不需要封装，直接在节点上运行 BGP 协议，通过路由交换信息进行通信。这个方式性能很强，但是配置很复杂，在节点和路由器上都要配置复杂的 BGP 协议。
+
+所以，BGP 与 VXLAN 和 IPIP 之间，是复杂度和性能之间的权衡。VXLAN 和 IPIP 之间是额外开销和网络兼容性之间的权衡。
