@@ -3,7 +3,7 @@
 「KV Cache 使用率」指的是已经使用的 KV Cache 的显存容量占全部 KV Cache 容量的比例。
 
 $$
-KV\space Cache\space 使用率 = \frac{已占用\space KV\space Cache\space 容量}{KV\space Cache\space 缓存池总容量} \times 100\%
+\text{KV Cache 使用率} = \frac{\text{已占用 KV Cache 容量}}{\text{KV Cache 缓存池总容量}} \times 100\%
 $$
 KV Cache 缓存池总容量是推理引擎分配给 KV Cache 的总显存容量。
 
@@ -26,13 +26,13 @@ KV Cache 缓存池总容量是推理引擎分配给 KV Cache 的总显存容量�
 对于一次查询，假设输入 token 数是 $Q_{i}$，可复用的前缀 token 数为 $H_{i}$。那么该次查询的命中率为 
 
 $$
-单次查询 \space KV\space Cache\space 命中率 = \frac{H_{i}}{Q_{i}}
+\text{单次查询 KV Cache 命中率} = \frac{H_{i}}{Q_{i}}
 $$
 
 运行一段时间后，或者一段时间内的整体命中率为：
 
 $$
-整体命中率 = \frac{\sum_iH_i}{\sum_iQ_i} \times 100\%
+\text{整体命中率} = \frac{\sum_iH_i}{\sum_iQ_i} \times 100\%
 $$
 > [!attention] 统计的命中数与查询数
 > 当我们输入一个 prompt，要去查询 KV Cache 的命中时。查询的是这个 prompt 有多少命中。所以查询数正常情况就是 prompt 的长度，命中数就是这个 prompt 中命中的最长前缀。可以简单理解为「查询 prompt 这么长的序列，看看有多少前缀可以命中 KV Cache 进行复用」。
@@ -78,7 +78,7 @@ vLLM 采用的是显存「预分配」机制。启动 vLLM 时，如果设置了
 > 3. 从总显存 90% 的预算中扣除这些开销，用剩余预算分配 KV Cache 缓存池。
 
 $$
-KV\space Cache\space 池容量 = (总显存 \times 0.9) - 权重 - 预估运行时开销
+\text{KV Cache 池容量} = (\text{总显存} \times 0.9) - \text{权重} - \text{预估运行时开销}
 $$
 <font color="orange">KV Cache 池在 vLLM 初始化时就分配显存，所以即使还没有请求，它也已经占据空间。后续请求主要是在池内分配，归还缓存块</font>。
 启动后显存占用 90% 是常态，但并非必须等于 90%，预估的 0.9 峰值开销不一定持续存在，实际占用可以更低。内存估算偏差，额外运行时分配或其他进程，也可能使观测值超过 90%。

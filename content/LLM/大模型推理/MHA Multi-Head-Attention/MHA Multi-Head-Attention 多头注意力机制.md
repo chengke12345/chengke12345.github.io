@@ -1,8 +1,8 @@
 # 1. 什么是多头 Multi-Head？
 
-大语言模型 Transformer 架构中, token 的 embedding 向量在进入第一层神经网络的 self-attention 之前，要首先经过三个矩阵$W_Q、W_K、W_V$(分别与这三个矩阵做乘法), 得到向量 Q，K，V。然后将 Q，K，V 这三个向量按照一个固定的维数切割开，切割后的每个部分，叫做一个head。因此，每个 head 是划分为固定维度的向量。
+大语言模型 Transformer 架构中, token 的 embedding 向量在进入第一层神经网络的 self-attention 之前，要首先经过三个矩阵$W_Q$、$W_K$、$W_V$(分别与这三个矩阵做乘法), 得到向量 Q，K，V。然后将 Q，K，V 这三个向量按照一个固定的维数切割开，切割后的每个部分，叫做一个head。因此，每个 head 是划分为固定维度的向量。
 
-例如，输入 token 的 embedding 是 4096 维。它先分别乘以 $W_Q、W_K、W_V$ 三个权重矩阵，得到 Q、K、V 向量(每个仍是 4096 维)。Q, K, V 向量，叫做一个 token embedding 的投影向量。
+例如，输入 token 的 embedding 是 4096 维。它先分别乘以 $W_Q$、$W_K$、$W_V$ 三个权重矩阵，得到 Q、K、V 向量(每个仍是 4096 维)。Q, K, V 向量，叫做一个 token embedding 的投影向量。
 然后把这 3 个 4096 维的投影向量切成 64 段, 每段 64 维。这 64 个 head 做注意力计算的时候，是独立计算的，互不影响，可以并行计算。
 ![](Pasted%20image%2020261026002404.png)
 

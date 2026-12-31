@@ -13,8 +13,8 @@ title: Technical Blogs
 3. [[LLM/LeeHY-Generative-AI/3-解剖大型语言模型/解剖大型语言模型(self-attention · FFN · Neuron)]]
 附3.1-[[LLM/LeeHY-Generative-AI/3.1-附-AI脑科学-语言模型内部工作原理/AI脑科学-语言模型内部工作原理]]
 附3.2-[[LLM/LeeHY-Generative-AI/3.2-附-Transformer和竞争者们/Transformer的时代要结束了吗？Transformer的竞争者(RNN与self-attention)]]
+4. [[LLM/LeeHY-Generative-AI/4-生成式人工智能的能力检定/生成式人工智能的能力检定]]
 </details>
-
 
 <details class="home-dropdown">
 <summary>大模型推理</summary>

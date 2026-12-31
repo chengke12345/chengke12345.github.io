@@ -24,7 +24,10 @@ jz end           # ③ 控制指令
 对于一个编译好的程序，我们的优化目标就是
 
 $$
-\frac{cycles}{instruction} \times \frac{seconds}{cycle} \\ i.e. \space CPI(cyccles\space per \space instruction)  \times clock cycle 
+\begin{gathered}
+\frac{\text{cycles}}{\text{instruction}} \times \frac{\text{seconds}}{\text{cycle}} \\
+\text{i.e. CPI (cycles per instruction)} \times \text{clock cycle}
+\end{gathered}
 $$
 
 CPI 表示一个指令需要多少个时钟周期完成。clock cycle 表示每一个时钟周期需要多少时间。它们的乘积就会得到 平均意义上一条指令需要多少时间。这是优化 CPU 的目标， 尽量降低指令的平均执行时间，也就是让每条指令执行的时钟周期最少， 同时让每个时钟周期所需的时间最短。

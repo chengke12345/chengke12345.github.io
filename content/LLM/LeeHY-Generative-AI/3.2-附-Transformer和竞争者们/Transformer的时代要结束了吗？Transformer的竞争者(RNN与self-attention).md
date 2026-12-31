@@ -183,19 +183,21 @@ self-attention在处理长的输入，在 inference 的时候，就会比较不�
 所以，现在人们又开始研究 RNN，看看有没有办法对他做并行化。
 
 数学推导过程如下
-$$\begin{gather}
+$$
+\begin{gather}
 H_t = f_{A,t}(H_{t-1}) + f_{B,t}(X_t)\\
 y_t = f_{C,t}(H_t)
 \end{gather}
 $$
 我们首先把H1....Ht, 先列出来:
 
-$$\begin{gather}
+$$
+\begin{gather}
 H_1 = f_{A,1}(H_0) + f_{B,1}(x_1) \\
 H_2 = f_{A,2}(H_1) + f_{B,2}(x_2) \\
 H_3 = f_{A,3}(H_2) + f_{B,3}(x_3) \\
 ......\\
-H_t = f_{A,t}(H_{t-1}) + f_{B,t}(x_t) \\
+H_t = f_{A,t}(H_{t-1}) + f_{B,t}(x_t)
 \end{gather}
 $$
 

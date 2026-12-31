@@ -382,7 +382,7 @@ kubeadm init 初始化，首先指定当前主服务器, 即 master 地址是 19
 
 ![](Pasted%20image%2020261223003236.png)
 
-它要求，如果要使用集群，就要在自己的 $HOME 目录下创建一个 .kube 目录。然后拷贝 /etc/kubernetes/admin.conf 到 $HOME/.kube/config。 这个 config 文件就是 master 连接到集群的钥匙。然后赋予权限。
+它要求，如果要使用集群，就要在自己的 `$HOME` 目录下创建一个 `.kube` 目录。然后拷贝 `/etc/kubernetes/admin.conf` 到 `$HOME/.kube/config`。 这个 config 文件就是 master 连接到集群的钥匙。然后赋予权限。
 
 ```bash
 mkdir -p $HOME/.kube
@@ -393,7 +393,7 @@ sudo chown $(id -u):$(id -g) $HOME/.kube/config
 这个操作是让 master 充当管理员角色，具有管理员权限，能够连接到集群的各个节点。管理员管理信息和集群信息，就在 config 里。
 <font color="deeppink">注意⚠️：这个操作只在主节点 master 上进行就可以了</font>。
 
-执行完之后就可以通过 kubectl get node 读取当前的节点信息名，kubectl 会默认到 $HOME/.kube/config 下读取配置文件，连接节点读取信息。目前就只有 master01 一个节点，处于Not Ready 状态
+执行完之后就可以通过 kubectl get node 读取当前的节点信息名，kubectl 会默认到 `$HOME/.kube/config` 下读取配置文件，连接节点读取信息。目前就只有 master01 一个节点，处于Not Ready 状态
 
 ![](Pasted%20image%2020261221180851.png)
 
