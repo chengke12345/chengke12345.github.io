@@ -14,6 +14,7 @@ title: Technical Blogs
 附3.1-[[LLM/LeeHY-Generative-AI/3.1-附-AI脑科学-语言模型内部工作原理/AI脑科学-语言模型内部工作原理]]
 附3.2-[[LLM/LeeHY-Generative-AI/3.2-附-Transformer和竞争者们/Transformer的时代要结束了吗？Transformer的竞争者(RNN与self-attention)]]
 4. [[LLM/LeeHY-Generative-AI/4-生成式人工智能的能力检定/生成式人工智能的能力检定]]
+5. [[LLM/LeeHY-Generative-AI/5-机器学习和深度学习基本概念/机器学习和深度学习基本概念]]
 </details>
 
 <details class="home-dropdown">
